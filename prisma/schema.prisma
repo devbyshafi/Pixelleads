@@ -1,0 +1,70 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Core dataset entity (one row per XLSX file)
+model Dataset {
+  id           String    @id @default(cuid())
+  title        String
+  slug         String     @unique
+
+  // Descriptions
+  description  String     // final (AI-polished if available, else rules-based)
+  descRules    String?    // raw rules-based blurb
+  descAi       String?    // raw AI-polished blurb (for audit)
+
+  // Storage & size
+  b2Key        String     // e.g., "datasets/2025/leadset_001.xlsx"
+  fileSize     Int        // bytes
+  sheetCount   Int
+
+  // Auto-tags (Postgres text[])
+  tags         String[]
+
+  // Optional high-level facets you might want to show/filter
+  country      String?    // e.g., "BD", "US", "GLOBAL"
+  industry     String?    // e.g., "FMCG", "SaaS", "Healthcare"
+
+  // Analytics
+  views        Int        @default(0)
+  downloads    Int        @default(0)
+
+  // Timestamps
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  // Relations
+  sheets       DatasetSheet[]
+
+  @@index([title])
+  @@index([createdAt])
+  @@index([tags])
+  @@index([country, industry])
+}
+
+/// One row per sheet in the XLSX
+model DatasetSheet {
+  id          String   @id @default(cuid())
+  datasetId   String
+  name        String
+  order       Int      // 0-based sheet order
+
+  // Counts + header columns
+  rowCount    Int
+  colCount    Int
+  columns     String[]  // header names (text[])
+
+  // Precomputed preview JSON stored in B2 (server converts XLSX -> JSON)
+  previewKey  String    // e.g., "previews/leadset_001/sheet-0.json"
+
+  dataset     Dataset   @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+
+  @@index([datasetId])
+  @@unique([datasetId, name])  // prevent duplicates by sheet name per file
+}

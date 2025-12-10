@@ -1,0 +1,12 @@
+PassengerEnabled off
+# DO NOT REMOVE OR MODIFY. CLOUDLINUX ENV VARS CONFIGURATION BEGIN
+<IfModule Litespeed>
+SetEnv  SMTP_FROM noreply@pixelleads.store
+SetEnv  SMTP_PASS GNg1BjZFQfLAfVYc
+SetEnv SMTP_HOST mail.smtp2go.com
+SetEnv SMTP_PORT 2525
+SetEnv SMTP_USER pixelleads.store
+SetEnv TO_EMAIL orders@pixelleads.store
+SetEnv NODE_OPTIONS --max_old_space_size=2048
+</IfModule>
+# DO NOT REMOVE OR MODIFY. CLOUDLINUX ENV VARS CONFIGURATION END
