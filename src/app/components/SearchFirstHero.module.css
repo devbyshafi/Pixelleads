@@ -1,0 +1,124 @@
+.searchStage.searchStage {
+  overflow:visible !important; position:relative; z-index:2;
+  min-height: 27rem;
+  padding-block: clamp(2rem, 5vw, 4.375rem);
+  background:
+    radial-gradient(ellipse at center 58%, var(--hero-mint), transparent 65%),
+    repeating-linear-gradient(90deg, transparent 0 47px, color-mix(in srgb, var(--hero-edge) 45%, transparent) 48px 49px),
+    var(--hero-paper);
+  text-align: center;
+}
+
+.searchCopy > p {
+  margin-inline: auto;
+}
+
+.searchGroup {
+  max-width: 42rem;
+  margin: 1.5rem auto 0;
+}
+
+.searchForm {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.4rem;
+  border: 1px solid var(--hero-edge);
+  border-radius: 0.9rem;
+  background: var(--hero-panel);
+  box-shadow: var(--hero-shadow);
+}
+
+.searchForm > svg {
+  margin-inline-start: 0.6rem;
+  color: var(--hero-accent);
+}
+
+.searchForm input {
+  width: 100%;
+  min-height: 2.5rem;
+  min-width: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--hero-ink);
+  font-size: 1rem;
+}
+
+.searchForm input::placeholder {
+  color: var(--hero-copy);
+}
+
+.quickLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-block: 0.75rem 0.25rem;
+}
+
+.quickLinks a {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--hero-edge);
+  border-radius: 999px;
+  background: var(--hero-panel);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.quickLinks a:hover {
+  background: var(--hero-mint);
+}
+
+@media (max-width: 500px) {
+  .searchStage {
+    min-height: 0;
+  }
+
+  .searchForm {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.35rem;
+  }
+
+  .searchForm > svg {
+    display: none;
+  }
+
+  .searchForm input {
+    padding-inline: 0.25rem;
+  }
+
+  .searchForm button svg {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .searchGroup {
+    animation: searchIn 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes searchIn {
+    from { opacity: 0.84; transform: translateY(.4rem); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+}
+
+@media (min-width: 768px) and (max-height: 940px) {
+  .searchStage.searchStage { padding-block: clamp(1.45rem, 2.5vh, 2rem); min-height: 0; }
+  .searchStage .searchCopy h1 { font-size: clamp(2.65rem, 6.4vh, 3.8rem); }
+  .searchStage .searchCopy h1 + p { margin-top: .85rem; }
+  .searchGroup { margin-top: 1rem; }
+}
+@media (max-width: 500px) {
+  .searchStage.searchStage { min-height: auto; padding: 1.25rem .9rem; }
+}
+@media (max-width: 365px) {
+  .quickLinks { display: grid; grid-template-columns: repeat(2, 1fr); gap: .4rem; }
+  .quickLinks a { justify-content: center; }
+}
+.searchForm:focus-within { outline: 2px solid var(--hero-accent); outline-offset: 2px; }
+.searchStage .searchForm input:focus-visible { outline: none; }

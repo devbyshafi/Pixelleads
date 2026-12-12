@@ -1,7 +1,5 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-
 export default function CircleThemeButton({
   isDark,
   onToggle,
@@ -10,7 +8,7 @@ export default function CircleThemeButton({
   ariaLabel = "Toggle theme",
   className = "",
 }) {
-  const teal = "#072F1F";
+  const teal = isDark ? "#88cfbd" : "#072F1F";
   const inner = size - border * 2; // content box
 
   return (
@@ -21,7 +19,7 @@ export default function CircleThemeButton({
       aria-label={ariaLabel}
       onClick={onToggle}
       className={`relative inline-flex items-center justify-center rounded-full
-                  transition-shadow focus:outline-none
+                  transition-shadow
                   hover:shadow-[0_0_0_6px_rgba(20,184,166,0.12)]
                   ${className}`}
       style={{
@@ -32,44 +30,9 @@ export default function CircleThemeButton({
         background: isDark ? "#0d1220" : "#ffffff",
       }}
     >
-      {/* Subtle pulse on click */}
-      <motion.span
-        key={String(isDark)}
-        className="absolute inset-0 rounded-full pointer-events-none"
-        initial={{ scale: 0.9, opacity: 0.0 }}
-        animate={{ scale: 1, opacity: 0.08 }}
-        transition={{ duration: 0.35, ease: "easeOut" }}
-        style={{ background: teal }}
-      />
-
-      {/* Icon container (square) */}
-      <div className="relative" style={{ width: inner, height: inner }}>
-        <AnimatePresence mode="wait" initial={false}>
-          {isDark ? (
-            <motion.div
-              key="moon"
-              initial={{ rotate: -90, scale: 0.6, opacity: 0 }}
-              animate={{ rotate: 0, scale: 1, opacity: 1 }}
-              exit={{ rotate: 90, scale: 0.6, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 400, damping: 26 }}
-              className="w-full h-full flex items-center justify-center"
-            >
-              <MoonIcon className="w-[60%] h-[60%] text-white/95" />
-            </motion.div>
-          ) : (
-            <motion.div
-              key="sun"
-              initial={{ rotate: 90, scale: 0.6, opacity: 0 }}
-              animate={{ rotate: 0, scale: 1, opacity: 1 }}
-              exit={{ rotate: -90, scale: 0.6, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 400, damping: 26 }}
-              className="w-full h-full flex items-center justify-center"
-            >
-              <SunIcon className="w-[68%] h-[68%] text-yellow-500" />
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+      <span className="grid place-items-center transition-transform duration-150" style={{ width: inner, height: inner, transform: isDark ? "rotate(-24deg)" : "none" }}>
+        {isDark ? <MoonIcon className="h-5 w-5 text-white" /> : <SunIcon className="h-5 w-5 text-amber-600" />}
+      </span>
     </button>
   );
 }

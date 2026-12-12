@@ -1,0 +1,51 @@
+services:
+  web:
+    environment:
+      HOSTNAME: 0.0.0.0
+    ports:
+      - "3002:3000"
+    labels:
+      shafi.managed: "true"
+      shafi.project: pixelleads
+      shafi.role: public-web
+      shafi.service: pixelleads-web
+      shafi.release_id: pixelleads-compose-live
+      shafi.allowed_actions: logs,metrics,restart
+      traefik.enable: "true"
+      traefik.docker.network: app_plane
+      traefik.http.routers.pixelleads.entrypoints: web
+      traefik.http.routers.pixelleads.rule: Host(`pixelleads.store`) || Host(`www.pixelleads.store`)
+      traefik.http.routers.pixelleads.priority: "100"
+      traefik.http.routers.pixelleads.middlewares: pixelleads-redirect-https@docker
+      traefik.http.routers.pixelleads.service: pixelleads
+      traefik.http.middlewares.pixelleads-redirect-https.redirectscheme.scheme: https
+      traefik.http.middlewares.pixelleads-redirect-https.redirectscheme.permanent: "true"
+      traefik.http.routers.pixelleads-secure.entrypoints: websecure
+      traefik.http.routers.pixelleads-secure.rule: Host(`pixelleads.store`) || Host(`www.pixelleads.store`)
+      traefik.http.routers.pixelleads-secure.priority: "100"
+      traefik.http.routers.pixelleads-secure.middlewares: compression@file,rate-limit-public@file,pixelleads-security-headers@docker
+      traefik.http.middlewares.pixelleads-security-headers.headers.browserxssfilter: "true"
+      traefik.http.middlewares.pixelleads-security-headers.headers.contenttypenosniff: "true"
+      traefik.http.middlewares.pixelleads-security-headers.headers.referrerpolicy: strict-origin-when-cross-origin
+      traefik.http.middlewares.pixelleads-security-headers.headers.customresponseheaders.X-Frame-Options: SAMEORIGIN
+      traefik.http.middlewares.pixelleads-security-headers.headers.customresponseheaders.X-Robots-Tag: "index, follow"
+      traefik.http.routers.pixelleads-secure.tls: "true"
+      traefik.http.routers.pixelleads-secure.tls.certresolver: letsencrypt
+      traefik.http.routers.pixelleads-secure.service: pixelleads
+      traefik.http.services.pixelleads.loadbalancer.server.port: "3000"
+    networks:
+      - default
+      - app_plane
+
+  worker:
+    labels:
+      shafi.managed: "true"
+      shafi.project: pixelleads
+      shafi.role: worker
+      shafi.service: pixelleads-worker
+      shafi.release_id: pixelleads-compose-live
+      shafi.allowed_actions: logs,metrics,restart
+
+networks:
+  app_plane:
+    external: true

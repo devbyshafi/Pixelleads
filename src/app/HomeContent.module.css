@@ -1,0 +1,119 @@
+.home {
+  --home-paper: #f7faf8;
+  --home-ink: #10251d;
+  --home-copy: #455c53;
+  --home-accent: #1c654f;
+  --home-rule: #d5e4db;
+  --home-focus: #238065;
+  color: var(--home-ink);
+}
+
+:global(.dark) .home {
+  --home-paper: #0e1c17;
+  --home-ink: #eff8f3;
+  --home-copy: #b7cfc2;
+  --home-accent: #9ee0c5;
+  --home-rule: #365045;
+  --home-focus: #9ee0c5;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 91rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 4.75rem);
+}
+
+.heroWrap {
+  padding-top: clamp(0.75rem, 2.2vw, 2rem);
+}
+
+.section {
+  padding-block: clamp(2.25rem, 5vw, 4.375rem);
+}
+
+.featured,
+.process,
+.support {
+  background: var(--home-paper);
+}
+
+.featured {
+  padding-top: clamp(1.75rem, 3.7vw, 3.5rem);
+  padding-bottom: clamp(1rem, 2vw, 1.75rem);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.375rem 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.125rem;
+}
+
+.section h2 {
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+.sectionHeader p,
+.empty p {
+  margin-top: 0.5rem;
+  color: var(--home-copy);
+  line-height: 1.55;
+}
+
+.textLink {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--home-accent);
+  font-size: 0.875rem;
+  font-weight: 750;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.22em;
+}
+
+.textLink:hover {
+  text-decoration-color: currentColor;
+}
+
+.empty {
+  padding: 0.625rem 0 0;
+  border-top: 1px solid var(--home-rule);
+}
+
+.process {
+  padding-bottom: clamp(1.5rem, 4vw, 3rem);
+}
+
+.support {
+  padding-block: clamp(0.75rem, 2vw, 1.5rem) .25rem;
+}
+
+.newsletter {
+  margin-top: clamp(1.65rem, 4vw, 3.25rem);
+}
+
+.home a:focus-visible {
+  outline: 2px solid var(--home-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .textLink {
+    transition: background-color 160ms ease-out, border-color 160ms ease-out, text-decoration-color 160ms ease-out;
+  }
+}
+
+@media (min-width: 768px) and (max-height: 940px) {
+  .heroWrap { padding-top: 1rem; }
+  .featured { padding-top: 1.875rem; }
+  .sectionHeader { margin-bottom: .9rem; }
+}

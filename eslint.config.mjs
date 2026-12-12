@@ -7,6 +7,12 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    ".archive/**",
+    ".design/**",
+    "codex-chat-history/**",
+    "_next/**",
+    "_locked_next/**",
+    ".codex/**",
     "out/**",
     "build/**",
     "next-env.d.ts",

@@ -1,29 +1,14 @@
-// app/api/dbcheck/route.js
-export const runtime = "nodejs";
 import { NextResponse } from "next/server";
-import { Pool } from "pg";
+import prisma from "@/server/prisma.mjs";
 
+export const runtime = "nodejs";
+
+// Retain the legacy health probe while using the application's connection pool.
 export async function GET() {
   try {
-    const pool = new Pool({
-      connectionString: process.env.DATABASE_URL,
-      ssl: { rejectUnauthorized: false },
-    });
-
-    const { rows } = await pool.query("SELECT NOW() as now");
-    await pool.end();
-
-    return NextResponse.json({
-      ok: true,
-      connected: true,
-      time: rows[0].now,
-    });
-  } catch (err) {
-    console.error("DB check failed:", err);
-    return NextResponse.json({
-      ok: false,
-      connected: false,
-      error: err.message,
-    });
+    const [row] = await prisma.$queryRaw`SELECT NOW() AS now`;
+    return NextResponse.json({ ok: true, connected: true, time: row.now });
+  } catch {
+    return NextResponse.json({ ok: false, connected: false, error: "Database unavailable." }, { status: 503 });
   }
 }

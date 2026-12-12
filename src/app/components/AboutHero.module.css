@@ -1,0 +1,68 @@
+.map {
+  position: relative;
+  width: min(100%, 30rem);
+  margin: auto;
+  aspect-ratio: 1.35;
+  color: var(--pl-accent);
+  background: radial-gradient(ellipse closest-side, var(--pl-tint), transparent);
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: currentColor;
+  stroke-width: 1.4px;
+  fill: none;
+  opacity: .56;
+}
+
+.node, .center {
+  display: grid;
+  position: absolute;
+  place-items: center;
+  transform: translate(-50%, -50%);
+}
+
+.node {
+  width: max-content;
+  white-space: nowrap;
+  font-size: clamp(.75rem, 1.5vw, .875rem);
+  gap: .35rem;
+  font-weight: 650;
+  color: var(--pl-quiet);
+}
+
+.node > span {
+  padding-inline: .25rem;
+  background: var(--pl-paper);
+  border-radius: .3rem;
+}
+
+.node svg, .center {
+  box-sizing: border-box;
+  width: clamp(2.3rem, 4.8vw, 3.75rem);
+  height: auto;
+  aspect-ratio: 1;
+  padding: clamp(.55rem, 1.25vw, 1rem);
+  background: var(--pl-paper);
+  color: var(--pl-accent);
+  border: 1px solid var(--pl-line);
+  border-radius: 30%;
+}
+
+.center {
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  padding: 0;
+  color: var(--pl-button-text);
+  background: var(--pl-button);
+  box-shadow: 0 0 0 .45rem var(--pl-tint);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lines path { stroke-dasharray: 1; animation: connect .85s ease-out both; }
+  @keyframes connect { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+}

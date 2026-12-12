@@ -2,90 +2,60 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
+import { FaTelegramPlane } from "react-icons/fa";
 
-export default function Footer() {
-  const [time, setTime] = useState("");
-
-  useEffect(() => {
-    // Set initial time
-    const updateTime = () => {
-      setTime(
-        new Date().toLocaleTimeString("en-US", {
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: true,
-        })
-      );
-    };
-
-    updateTime();
-
-    // Update time every second
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const year = new Date().getFullYear();
-  const month = new Date().toLocaleDateString("en-US", { month: "long" });
-  const date = new Date().getDate();
-
+export default function Footer({ compact = false, onPreferences }) {
   return (
     <>
       {/* main footer */}
-      <motion.footer
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-        className="w-full mt-24 pb-8"
+      <footer className={`w-full ${compact ? "mt-8 pb-6" : "mt-5 md:mt-9 pb-24 md:pb-7"}`}
       >
-        <div className="max-w-8xl mx-auto px-6 md:px-10 lg:grid lg:grid-cols-[240px_1fr] gap-0">
-          {/* spacer to match sidebar on desktop */}
-          <div className="hidden lg:block" />
-
+        <div className="max-w-[91rem] mx-auto px-[clamp(1.25rem,4vw,4.75rem)]">
           <div
-            className="bg-gradient-to-br from-[color:var(--brand-primary)] to-[#0b1511]
-                       text-[#eafbee]
-                       shadow-[0_-6px_44px_0_rgba(46,204,113,0.13)]
-                       border-t border-teal-100/10
+            className="bg-[color:var(--card-bg)]/60 backdrop-blur-xl
+                       text-[color:var(--text)]
+                       shadow-[0_6px_24px_rgba(10,44,32,0.04)]
+                       border border-[color:var(--card-border)]
                        rounded-3xl"
           >
             <div className="rounded-3xl overflow-hidden">
               {/* constrained content box (matches page content width) */}
-              <div className="max-w-8xl mx-auto px-6 md:px-10 py-9 w-full">
+              <div className={`max-w-8xl mx-auto px-5 md:px-10 w-full ${compact ? "py-6" : "py-9"}`}>
                 {/* layout: more space on the left, middle for links, right auto */}
-                <div className="grid gap-6 items-start md:grid-cols-[minmax(260px,1.2fr)_minmax(320px,1.6fr)_auto]">
+                <div
+                  className={`grid items-start justify-items-center md:justify-items-stretch lg:grid-cols-[minmax(240px,1.2fr)_minmax(270px,1.6fr)_auto] ${
+                    compact ? "gap-5 md:gap-4" : "gap-8 md:gap-6"
+                  }`}
+                >
                   {/* brand */}
-                  <div className="flex items-center gap-4 min-w-[260px]">
-                  <div className="w-16 h-16 rounded-lg overflow-hidden">
-                    <Image
-                      src="/favicon.ico"
-                      alt="Pixelleads favicon"
-                      width={64}
-                      height={64}
-                      className="object-contain"
-                      priority
-                    />
-                  </div>
+                  <div className="flex flex-col items-center text-center gap-3 min-w-0 md:min-w-[260px] md:flex-row md:text-left md:gap-4">
+                    <div className="w-14 h-14 md:w-16 md:h-16 rounded-lg overflow-hidden">
+                      <Image
+                        src="/favicon.ico"
+                        alt="Pixelleads favicon"
+                        width={64}
+                        height={64}
+                        className="object-contain"
+                        priority
+                      />
+                    </div>
                     <div>
-                      <div className="text-white font-extrabold text-[1.36rem] mb-[2px] tracking-wide">
+                      <div className="text-[color:var(--text)] font-extrabold text-[1.35rem] md:text-[1.36rem] mb-[2px] tracking-wide">
                         Pixelleads
                       </div>
-                      <div className="text-[#b7ffe1] font-semibold tracking-wider text-[0.97rem] opacity-90">
-                        Malaysia’s Fastest Dataset Delivery Platform
+                      <div className="mx-auto max-w-[260px] md:mx-0 md:max-w-none text-[color:var(--muted)] font-semibold tracking-wider text-[0.86rem] md:text-[0.87rem] leading-relaxed">
+                        Business and consumer datasets
                       </div>
                     </div>
                   </div>
 
                   {/* links */}
-                  <nav className="flex flex-wrap justify-center md:justify-center gap-4 md:gap-5 text-[1.04rem] font-semibold">
+                  <nav className="grid w-full max-w-[320px] grid-cols-3 justify-items-center gap-x-3 gap-y-6 text-center text-[0.98rem] font-semibold md:flex md:max-w-none md:flex-wrap md:justify-center md:gap-5 md:text-[1.04rem]">
                     {[
                       ["About", "/about"],
                       ["Pricing", "/pricing"],
                       ["Datasets", "/datasets"],
-                      ["Custom Order", "/order"],
+                      ["Custom Request", "/custom-orders"],
                       ["FAQ", "/faq"],
                       ["Privacy", "/privacy"],
                       ["Terms", "/terms"],
@@ -95,7 +65,7 @@ export default function Footer() {
                       <Link
                         key={label}
                         href={href}
-                        className="px-2 py-1 rounded-lg text-[#eafbee] hover:bg-[#23d68c33] hover:text-[color:var(--brand-primary)] transition"
+                        className="px-1.5 py-1 rounded-lg text-[color:var(--muted)] hover:bg-[color:var(--brand-primary)]/10 hover:text-[color:var(--brand-primary)] transition"
                       >
                         {label}
                       </Link>
@@ -103,13 +73,23 @@ export default function Footer() {
                   </nav>
 
                   {/* social (INLINE SVGs — no external requests) */}
-                  <div className="flex items-center justify-end gap-3 min-w-[140px]">
-                    <a
-                      href="https://linkedin.com/company/pixelleads"
-                      title="LinkedIn"
-                      target="_blank"
-                      className="bg-white rounded-full p-2.5 border-2 border-[#eafbee] hover:bg-[#b7ffe1] text-[color:var(--brand-primary)] transition-transform hover:-rotate-6 hover:scale-110"
-                    >
+                  <div className="flex items-center justify-center md:justify-end gap-3 min-w-0 md:min-w-[140px]">
+	                    <a
+	                      href="https://t.me/pixelleadsusa"
+	                      title="Telegram USA"
+	                      target="_blank"
+	                      rel="noopener noreferrer"
+	                      className="bg-sky-500/10 rounded-full p-2.5 border border-sky-300/25 text-sky-300 hover:bg-sky-500/20 hover:text-sky-200 transition-all hover:-rotate-6 hover:scale-110"
+	                    >
+	                      <FaTelegramPlane size={20} aria-hidden="true" />
+	                    </a>
+	                    <a
+	                      href="https://linkedin.com/company/pixelleads"
+	                      title="LinkedIn"
+	                      target="_blank"
+	                      rel="noopener noreferrer"
+	                      className="bg-[color:var(--card-bg)]/80 rounded-full p-2.5 border border-[color:var(--card-border)] hover:bg-[color:var(--brand-primary)]/10 hover:text-[color:var(--brand-primary)] transition-all hover:-rotate-6 hover:scale-110"
+	                    >
                       <svg
                         width="20"
                         height="20"
@@ -121,11 +101,12 @@ export default function Footer() {
                       </svg>
                     </a>
                     <a
-                      href="https://wa.me/+601112907182?text=Hi, I'm looking for leads. Are you available?"
-                      title="WhatsApp"
-                      target="_blank"
-                      className="bg-white rounded-full p-2.5 border-2 border-[#eafbee] hover:bg-[#b7ffe1] text-[color:var(--brand-primary)] transition-transform hover:-rotate-6 hover:scale-110"
-                    >
+	                      href="https://wa.me/17794296171?text=Hi%20Pixelleads%2C%20I%27m%20interested%20in%20lead%20data%20and%20custom%20dataset%20support.%20Can%20you%20help%20me%3F"
+	                      title="WhatsApp"
+	                      target="_blank"
+	                      rel="noopener noreferrer"
+	                      className="bg-[color:var(--card-bg)]/80 rounded-full p-2.5 border border-[color:var(--card-border)] hover:bg-[color:var(--brand-primary)]/10 hover:text-[color:var(--brand-primary)] transition-all hover:-rotate-6 hover:scale-110"
+	                    >
                       <svg
                         width="20"
                         height="20"
@@ -143,7 +124,7 @@ export default function Footer() {
                     <a
                       href="mailto:support@pixelleads.store"
                       title="Email"
-                      className="bg-white rounded-full p-2.5 border-2 border-[#eafbee] hover:bg-[#b7ffe1] text-[color:var(--brand-primary)] transition-transform hover:-rotate-6 hover:scale-110"
+                      className="bg-[color:var(--card-bg)]/80 rounded-full p-2.5 border border-[color:var(--card-border)] hover:bg-[color:var(--brand-primary)]/10 hover:text-[color:var(--brand-primary)] transition-all hover:-rotate-6 hover:scale-110"
                     >
                       <svg
                         width="20"
@@ -169,62 +150,25 @@ export default function Footer() {
                   </div>
                 </div>
 
-                <div className="text-center text-[#b1d9c3] tracking-wide mt-8 text-sm">
-                  &copy; {month} {date}, {year} • {time}{" "}
-                  <span className="font-bold text-[#eafbee]">
+                <div className={`text-center text-[color:var(--muted)] tracking-wide text-sm ${compact ? "mt-5" : "mt-8"}`}>
+                  &copy; {new Date().getUTCFullYear()}{" "}
+                  <span className="font-bold text-[color:var(--text)]">
                     Pixelleads.store
                   </span>{" "}
                   — Malaysia | All rights reserved.
+                  {onPreferences && (
+                    <button id="analytics-preferences" type="button" onClick={onPreferences}
+                      className="mx-auto mt-1 block min-h-11 text-sm font-semibold text-[color:var(--pl-accent)] underline underline-offset-4">
+                      Analytics preferences
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </motion.footer>
+      </footer>
 
-      {/* floating bottom navbar — MOBILE ONLY */}
-      <motion.nav
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-        className="fixed md:hidden bottom-[calc(env(safe-area-inset-bottom)+16px)] z-[9999] inset-x-0 px-2"
-      >
-        <div className="mx-auto w-full max-w-[560px]">
-          <div
-            className="box-border w-full max-w-[calc(100vw-16px)]
-                 bg-white text-black rounded-full
-                 shadow-[0_6px_32px_rgba(46,204,113,0.10),0_1.5px_4px_rgba(0,0,0,0.13)]
-                 px-3 py-2.5"
-          >
-            <div
-              className="flex items-center justify-center gap-2 sm:gap-3
-                   overflow-x-auto whitespace-nowrap scroll-smooth
-                   [-ms-overflow-style:none] [scrollbar-width:none]
-                   [&::-webkit-scrollbar]:hidden"
-            >
-              {[
-                ["About", "/about"],
-                ["Pricing", "/pricing"],
-                ["Datasets", "/datasets"],
-                ["Order", "/order"],
-                ["Contact", "/contact"],
-                ["Login", "/login"],
-              ].map(([label, href]) => (
-                <Link
-                  key={label}
-                  href={href}
-                  className="text-[13px] sm:text-[15px] font-semibold
-                       px-2 py-1.5 rounded-md
-                       hover:bg-[#b7ffe1] hover:shadow-[0_6px_30px_#1de9b699] transition"
-                  aria-label={label}
-                >
-                  {label}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </motion.nav>
     </>
   );
 }

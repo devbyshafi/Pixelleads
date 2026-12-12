@@ -1,46 +1,38 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { MotionConfig } from "framer-motion";
+import { usePathname } from "next/navigation";
+import { applyPageTheme } from "./pageTheme";
 
 const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(null); // resolve on client
-  const [ready, setReady] = useState(false);
+  const pathname = usePathname();
+  const [theme, setTheme] = useState(null);
+  const sessionPreference = useRef(null);
+  const ready = theme !== null;
 
   useEffect(() => {
-    const saved = localStorage.getItem("theme");
-    const systemDark =
-      typeof window !== "undefined" &&
-      window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-    const resolved = saved ? saved : systemDark ? "dark" : "light";
+    const resolved = applyPageTheme(pathname, sessionPreference.current);
+    // Match the theme the document already applied before hydration.
     setTheme(resolved);
+  }, [pathname]);
 
-    // Ensure both classes are accurate (for Tailwind/class-based theming)
-    const root = document.documentElement;
-    root.classList.toggle("dark", resolved === "dark");
-    root.classList.toggle("light", resolved === "light");
-    setReady(true);
-  }, []);
-
-  const toggleTheme = () => {
-    setTheme((prev) => {
-      const next = prev === "dark" ? "light" : "dark";
-      localStorage.setItem("theme", next);
-
-      const root = document.documentElement;
-      root.classList.toggle("dark", next === "dark");
-      root.classList.toggle("light", next === "light");
-
-      return next;
-    });
-  };
+  function toggleTheme() {
+    const next = document.documentElement.classList.contains("dark") ? "light" : "dark";
+    try {
+      window.localStorage.setItem("theme", next);
+      sessionPreference.current = null;
+    } catch {
+      sessionPreference.current = next;
+    }
+    setTheme(applyPageTheme(pathname, next));
+  }
 
   return (
     <ThemeContext.Provider value={{ theme: theme || "light", ready, toggleTheme }}>
-      {children}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </ThemeContext.Provider>
   );
 }

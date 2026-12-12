@@ -1,59 +1,94 @@
 // src/app/layout.js
 import "./globals.css";
-import { Inter } from "next/font/google";
-import { ThemeProvider } from "./components/ThemeProvider"; // ✅ global theme
+import { Inter, Manrope } from "next/font/google";
+import { ThemeProvider } from "./components/ThemeProvider";
+import { applyPageTheme } from "./components/pageTheme";
+import AuthSessionProvider from "./components/AuthSessionProvider";
 
-import PageTransition from "./components/PageTransition";
-import ScrollProgress from "./components/ScrollProgress";
-import NightShade from "./components/NightShade";
-import ThemeSplash from "./components/ThemeSplash";
-import MouseGlow from "./components/MouseGlow";
+import AppFrame from "./components/AppFrame";
 
 export const metadata = {
   metadataBase: new URL("https://pixelleads.store"),
   title: {
-    default: "Pixelleads — Malaysia’s Fastest Dataset Delivery Platform",
+    default: "Pixelleads — B2B & B2C datasets and custom lists",
     template: "%s | Pixelleads",
   },
   description:
-    "Accurate, campaign-ready B2B & B2C datasets with instant access and clear pricing. Built for marketers, founders, and sales teams.",
-  icons: { icon: "/favicon.ico" },
+    "Browse datasets by region and industry, preview fields and pricing, or request a custom list. We review crypto payments before delivery.",
+  keywords: [
+    "datasets", "B2B data", "B2C data", "lead generation", "Malaysia datasets",
+    "USA datasets", "US data provider", "contact database", "email lists",
+    "sales leads", "marketing data", "campaign-ready data", "data samples",
+    "data marketplace", "business intelligence", "data provider Malaysia",
+    "data provider USA", "New York data", "lead generation USA",
+    "B2B leads United States", "Asia Pacific data",
+  ],
+  authors: [{ name: "Pixelleads", url: "https://pixelleads.store" }],
+  creator: "Pixelleads",
+  publisher: "Pixelleads",
+  category: "Technology",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  icons: {
+    icon: [
+      { url: "/pixelleads-p.svg", type: "image/svg+xml", sizes: "any" },
+      { url: "/favicon.ico", type: "image/x-icon", sizes: "32x32" },
+    ],
+    shortcut: "/pixelleads-p.svg",
+    apple: "/apple-touch-icon.png",
+  },
+  manifest: "/manifest.json",
+  // TODO: Replace with your Google Search Console verification code
+  // verification: {
+  //   google: "YOUR_GOOGLE_VERIFICATION_CODE",
+  // },
   openGraph: {
-    title: "Pixelleads — Fast, Verified Datasets",
+    title: "Pixelleads — Datasets and custom lists",
     description:
-      "Instant download, verified records, privacy-first data sourcing for your growth.",
+      "Explore the catalog, review masked samples and request custom datasets.",
     url: "https://pixelleads.store",
     siteName: "Pixelleads",
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80",
-        width: 1600,
-        height: 900,
-        alt: "Pixelleads dashboard preview",
+        url: "https://pixelleads.store/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Pixelleads — Malaysia's Fastest Dataset Delivery Platform",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pixelleads — Fast, Verified Datasets",
+    title: "Pixelleads — Datasets and custom lists",
     description:
-      "Instant download, verified records, privacy-first data sourcing for your growth.",
+      "Explore the catalog, review masked samples and request custom datasets.",
     images: [
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80",
+      "https://pixelleads.store/og-image.png",
     ],
   },
   alternates: {
     canonical: "https://pixelleads.store",
+    languages: {
+      "en-MY": "https://pixelleads.store",
+      "en-US": "https://usa.pixelleads.store",
+    },
   },
 };
 
 export const viewport = {
-  themeColor: "#0b1511",
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
   viewportFit: "cover",
 };
 
@@ -63,23 +98,38 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
+const manrope = Manrope({
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+  variable: "--font-manrope",
+});
+
+const initialThemeScript = `(${applyPageTheme.toString()})(window.location.pathname);
+document.documentElement.dataset.js = "true";
+try {
+  if (["granted","denied"].includes(localStorage.getItem("pixelleads_analytics_consent"))) {
+    document.documentElement.dataset.consentSaved = "true";
+  }
+} catch {}`;
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="h-full" suppressHydrationWarning>
+    <html lang="en" className="h-full light" suppressHydrationWarning>
+      <head>
+        <meta name="theme-color" content="#f7faf9" suppressHydrationWarning />
+        <script dangerouslySetInnerHTML={{ __html: initialThemeScript }} />
+      </head>
       <body
-        className={`${inter.variable} h-full bg-[var(--bg)] text-[var(--text)]
-                    antialiased selection:bg-teal-300/40 selection:text-white
-                    transition-colors duration-300 pb-8`}
+        className={`${inter.variable} ${manrope.variable} h-full bg-[var(--bg)] text-[var(--text)]
+                    antialiased pb-2`}
         suppressHydrationWarning
       >
-        {/* ✅ Global Theme Provider makes dark/light toggle work sitewide */}
-        <ThemeProvider>
-          <ThemeSplash />
-          <NightShade />
-          <ScrollProgress />
-          <MouseGlow />
-          <PageTransition>{children}</PageTransition>
-        </ThemeProvider>
+        <AuthSessionProvider>
+          <ThemeProvider>
+            <AppFrame>{children}</AppFrame>
+          </ThemeProvider>
+        </AuthSessionProvider>
       </body>
     </html>
   );

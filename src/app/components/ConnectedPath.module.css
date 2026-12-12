@@ -1,0 +1,171 @@
+.path {
+  --path-line: color-mix(in srgb, var(--hero-accent) 42%, var(--hero-edge));
+  padding-bottom: 1.25rem;
+  background: radial-gradient(ellipse at 50% 72%, var(--hero-mint), transparent 62%);
+  scroll-margin-block-start: clamp(9rem, 26vh, 16rem);
+}
+
+.heading {
+  text-align: center;
+}
+
+.heading h2 {
+  font-size: clamp(1.8rem, 3.5vw, 3.3rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.path p {
+  margin-top: 0.52rem;
+  color: var(--hero-copy);
+  font-size: 0.925rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.bridge {
+  display: grid;
+  justify-items: center;
+  margin-bottom: 1rem;
+  color: var(--hero-accent);
+}
+
+.bridge::before {
+  width: 1px;
+  height: clamp(1.75rem, 3.5vw, 3.5rem);
+  background: linear-gradient(transparent, var(--path-line));
+  content: "";
+  transform-origin: top;
+}
+
+.bridge svg {
+  box-sizing: content-box;
+  padding: 0.62rem;
+  border: 1px solid var(--hero-edge);
+  border-radius: 50%;
+  background: var(--hero-panel);
+}
+
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 4vw, 3rem);
+  margin: 2rem auto 0;
+}
+
+.steps::before {
+  position: absolute;
+  top: 1.4rem;
+  inset-inline: 2.5% 10%;
+  height: 1px;
+  background: var(--path-line);
+  content: "";
+  transform-origin: left;
+}
+
+.steps li {
+  position: relative;
+}
+
+.steps h3 {
+  font-size: clamp(1rem, 1.45vw, 1.25rem);
+  font-weight: 780;
+  line-height: 1.22;
+  text-wrap: pretty;
+}
+
+.node {
+  display: grid;
+  width: 2.85rem;
+  aspect-ratio: 1;
+  place-items: center;
+  margin-bottom: 0.95rem;
+  border: 1px solid var(--path-line);
+  border-radius: 50%;
+  background: var(--hero-panel);
+  color: var(--hero-accent);
+}
+
+.node svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.action {
+  display: inline-flex;
+  min-height: 2.25rem;
+  width: fit-content;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+  color: var(--hero-accent);
+  font-size: 0.82rem;
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.action:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.19em;
+}
+
+@media (max-width: 767px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+
+  .steps::before {
+    inset: 1rem auto 2rem 1.4rem;
+    width: 1px;
+    height: auto;
+  }
+
+  .steps li {
+    padding-inline-start: 3.6rem;
+  }
+
+  .node {
+    position: absolute;
+    inset: 0 auto auto 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .path[data-motion="true"] .bridge::before {
+    animation: connectDown 650ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+
+  .path[data-motion="true"] .steps::before {
+    animation: connectAcross 700ms 100ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+
+  .path[data-motion="true"] .node {
+    animation: arrive 480ms calc(130ms + var(--step-index) * 110ms) ease-out both;
+  }
+
+  @media (max-width: 767px) {
+    .path[data-motion="true"] .steps::before {
+      animation-name: connectDown;
+      transform-origin: top;
+    }
+  }
+
+  @keyframes connectDown {
+    from { opacity: 0.35; transform: scaleY(0.15); }
+    to { opacity: 1; transform: scaleY(1); }
+  }
+
+  @keyframes connectAcross {
+    from { opacity: 0.35; transform: scaleX(0.15); }
+    to { opacity: 1; transform: scaleX(1); }
+  }
+
+  @keyframes arrive {
+    from { opacity: 0.72; transform: translateY(0.45rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}

@@ -1,12 +1,29 @@
+# DO NOT REMOVE. CLOUDLINUX PASSENGER CONFIGURATION BEGIN
+PassengerAppRoot "/home/uniceogc/pixelleads.store"
+PassengerBaseURI "/"
+PassengerNodejs "/home/uniceogc/nodevenv/pixelleads.store/20/bin/node"
+PassengerAppType node
+PassengerStartupFile .next/standalone/server.js
+# DO NOT REMOVE. CLOUDLINUX PASSENGER CONFIGURATION END
 PassengerEnabled off
 # DO NOT REMOVE OR MODIFY. CLOUDLINUX ENV VARS CONFIGURATION BEGIN
 <IfModule Litespeed>
 SetEnv  SMTP_FROM noreply@pixelleads.store
-SetEnv  SMTP_PASS GNg1BjZFQfLAfVYc
+# SMTP_PASS is supplied by the hosting environment.
+SetEnv NODE_OPTIONS --max_old_space_size=2048
 SetEnv SMTP_HOST mail.smtp2go.com
-SetEnv SMTP_PORT 2525
 SetEnv SMTP_USER pixelleads.store
 SetEnv TO_EMAIL orders@pixelleads.store
-SetEnv NODE_OPTIONS --max_old_space_size=2048
+SetEnv SMTP_PORT 587
 </IfModule>
 # DO NOT REMOVE OR MODIFY. CLOUDLINUX ENV VARS CONFIGURATION END
+
+# ── SEO: Override server-level noindex header ──
+# The hosting server was sending "X-Robots-Tag: noindex, nofollow"
+# which blocked ALL pages from Google indexing. This overrides it.
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "index, follow"
+</IfModule>
+<IfModule Litespeed>
+  Header set X-Robots-Tag "index, follow"
+</IfModule>

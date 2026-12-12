@@ -1,0 +1,121 @@
+.dock {
+  --dock-surface: #fbfdfa;
+  --dock-ink: #243c32;
+  --dock-border: #cadbd2;
+  --dock-active: #def0e5;
+  --dock-focus: #1f755a;
+
+  position: fixed;
+  z-index: 90;
+  inset-inline: max(0.625rem, env(safe-area-inset-left)) max(0.625rem, env(safe-area-inset-right));
+  inset-block-end: calc(0.625rem + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.1875rem;
+  width: min(32rem, calc(100% - 1.25rem));
+  margin-inline: auto;
+  padding: 0.3125rem;
+  border: 1px solid var(--dock-border);
+  border-radius: 1rem;
+  background: var(--dock-surface);
+  color: var(--dock-ink);
+  box-shadow: 0 0.5rem 2.25rem rgb(7 31 22 / 0.2);
+}
+
+:global(.dark) .dock {
+  --dock-surface: #13251e;
+  --dock-ink: #edf7f1;
+  --dock-border: #385247;
+  --dock-active: #254638;
+  --dock-focus: #a7e4ca;
+}
+
+.tab,
+.panelLink {
+  min-height: 3rem;
+  border-radius: 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  touch-action: manipulation;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  text-align: center;
+  cursor: pointer;
+  list-style: none;
+}
+
+.tab::-webkit-details-marker {
+  display: none;
+}
+
+.tab svg,
+.panelLink svg {
+  flex: none;
+  font-size: 1rem;
+}
+
+.tab[data-active="true"],
+.tab:hover,
+.more[open] > .tab,
+.panelLink:hover,
+.panelLink[aria-current="page"] {
+  background: var(--dock-active);
+}
+
+.closeIcon,
+.more[open] .openIcon {
+  display: none;
+}
+
+.more[open] .closeIcon {
+  display: block;
+}
+
+.panel {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: calc(100% + 0.5rem);
+  max-height: calc(100dvh - 10rem - env(safe-area-inset-bottom));
+  overflow: auto;
+  padding: 0.375rem;
+  border: 1px solid var(--dock-border);
+  border-radius: 0.875rem;
+  background: var(--dock-surface);
+  box-shadow: 0 0.375rem 1.75rem rgb(7 31 22 / 0.22);
+}
+
+.panelLink {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-inline: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.tab:focus-visible,
+.panelLink:focus-visible {
+  outline: 2px solid var(--dock-focus);
+  outline-offset: -2px;
+}
+
+@media (min-width: 768px) {
+  .dock {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .more[open] .panel { animation: openMenu 175ms cubic-bezier(.2,.85,.2,1); }
+  @keyframes openMenu { from { opacity: .4; transform: translateY(.9rem); } }
+}
+@media (max-width: 767px) and (pointer: coarse) {
+  :global(body:has(main input:not([type="radio"]):not([type="checkbox"]):not([type="file"]):focus, main textarea:focus)) .dock { visibility: hidden; }
+}

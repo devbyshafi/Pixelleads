@@ -1,0 +1,18 @@
+.track { display: flex; margin: 1.4rem 0; gap: .6rem; align-items: center; max-width: 38rem; }
+.track li { display: flex; align-items: center; gap: .5rem; font-size: .86rem; color: var(--pl-quiet); font-weight: 600; }
+.track li:not(:last-child) { flex: 1; }
+.track li:not(:last-child)::after { content: ""; height: 2px; margin-left: .2rem; flex: 1; background: var(--pl-line); }
+.track li[data-done=true]::after { background: var(--pl-accent); }
+.track span { width: 1.7rem; height: 1.7rem; border: 1px solid var(--pl-line); border-radius: 50%; display: grid; place-items: center; }
+.track li[aria-current], .track li[data-done=true] { color: var(--pl-accent); font-weight: 700; }
+.track li[aria-current] span, .track li[data-done=true] span { background: var(--pl-button); color: var(--pl-button-text); border-color: var(--pl-button); }
+@media (prefers-reduced-motion:no-preference) {
+  .track li::after, .track span { transition: background-color 160ms ease, color 160ms ease; }
+  .track li[aria-current] span { animation: selectStep 200ms ease-out; }
+  @keyframes selectStep { from { transform: scale(.88); } }
+}
+@media (max-width:450px) {
+  .track { gap: .35rem; }
+  .track li { gap: .3rem; font-size: .78rem; }
+  .track span { width: 1.42rem; height: 1.42rem; }
+}

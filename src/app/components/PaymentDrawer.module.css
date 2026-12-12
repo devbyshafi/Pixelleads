@@ -1,0 +1,50 @@
+.drawer {
+  --padding: clamp(1rem, 4vw, 1.8rem);
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(39rem, 100vw);
+  height: 100dvh;
+  max-width: 100%;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-inline-start: 1px solid var(--admin-border);
+  box-shadow: -12px 0 80px rgb(2 21 14 / .2);
+  background: var(--admin-surface-strong);
+  color: var(--text);
+  overscroll-behavior: contain;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  scroll-padding-block: 7rem 2rem;
+}
+.drawer::backdrop { background: rgb(2 16 12 / .58); }
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 1.05rem var(--padding);
+  background: var(--admin-surface-strong);
+  border-bottom: 1px solid var(--admin-border);
+}
+.close {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--admin-border);
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  border-radius: .75rem;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+.close:hover { background: var(--admin-soft); }
+.content { padding: var(--padding); padding-bottom: calc(var(--padding) + env(safe-area-inset-bottom)); }
+@media (prefers-reduced-motion: no-preference) {
+  .drawer[open] { animation: enter .19s cubic-bezier(.2,.75,.25,1) both; }
+  @keyframes enter { from { transform: translateX(9%); } to { transform: translateX(0); } }
+}

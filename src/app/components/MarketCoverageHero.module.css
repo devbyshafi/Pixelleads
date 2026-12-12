@@ -1,0 +1,134 @@
+.marketStage {
+  background: radial-gradient(ellipse at 78% 52%, var(--hero-mint), transparent 62%), var(--hero-paper);
+}
+
+.marketVisual {
+  position: relative;
+  display: grid;
+  min-height: clamp(14rem, 27vw, 22rem);
+  place-items: center;
+}
+
+.globe {
+  position: absolute;
+  width: min(65%, 18rem);
+  min-width: 9.5rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--hero-accent);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 28% 24%, var(--hero-panel), transparent 56%),
+    linear-gradient(140deg, var(--hero-mint), color-mix(in srgb, var(--hero-accent) 38%, var(--hero-paper)));
+  color: var(--hero-accent);
+  box-shadow: var(--hero-shadow);
+  transform: rotate(-17deg);
+}
+
+.globe i,
+.globe b {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.47;
+}
+
+.globe i:nth-child(1) { width: 33%; }
+.globe i:nth-child(2) { width: 69%; }
+.globe i:nth-child(3) { width: 100%; height: 52%; }
+.globe b:nth-child(4) { height: 0; }
+.globe b:nth-child(5) { width: 99%; height: 86%; }
+
+.globeOrbit {
+  position: absolute;
+  width: 96%;
+  height: 46%;
+  border: 1px dashed color-mix(in srgb, var(--hero-accent) 65%, transparent);
+  border-radius: 50%;
+  transform: rotate(-22deg);
+}
+
+.globeOrbit::after {
+  position: absolute;
+  inset: 50% auto auto -0.25rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--hero-accent);
+  content: "";
+}
+
+.marketLinks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.marketLinks a {
+  position: absolute;
+  display: flex;
+  min-height: 2.5rem;
+  align-items: center;
+  gap: 0.35rem;
+  padding-inline: 0.55rem;
+  border: 1px solid var(--hero-edge);
+  border-radius: 0.625rem;
+  background: var(--hero-panel);
+  box-shadow: var(--hero-shadow);
+  font-size: 0.75rem;
+  font-weight: 750;
+  pointer-events: auto;
+  white-space: nowrap;
+}
+
+.marketLinks a:hover {
+  border-color: var(--hero-accent);
+}
+
+.marketLinks svg {
+  color: var(--hero-accent);
+}
+
+.america { inset: 24% auto auto 0; }
+.vietnam { inset: 35% 0 auto auto; }
+.malaysia { inset: auto 10% 12% auto; }
+
+@media (max-width: 800px) {
+  .marketVisual {
+    justify-self: center;
+    width: min(100%, 32rem);
+  }
+}
+
+@media (max-width: 500px) {
+  .marketLinks a {
+    min-height: 2.75rem;
+    padding-inline: 0.45rem;
+    font-size: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .globeOrbit {
+    animation: orbitIn 1.85s cubic-bezier(0.18, 0.8, 0.32, 1) both;
+  }
+
+  .marketLinks a {
+    animation: rise 720ms ease-out both;
+  }
+
+  .marketLinks .vietnam { animation-delay: 180ms; }
+  .marketLinks .malaysia { animation-delay: 300ms; }
+
+  @keyframes rise {
+    from { opacity: 0.8; transform: translateY(0.75rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes orbitIn {
+    from { opacity: 0.35; transform: rotate(-63deg) scale(0.82); }
+    to { opacity: 1; transform: rotate(-22deg) scale(1); }
+  }
+}

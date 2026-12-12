@@ -1,7 +1,8 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap");
-
 html {
   scroll-behavior: smooth;
+  width: 100%;
+  overflow-x: clip;
+  background-color: var(--bg);
 }
 
 @tailwind base;
@@ -13,19 +14,27 @@ html {
   color-scheme: dark;
 }
 
+html.dark {
+  color-scheme: dark;
+}
+
+html.light {
+  color-scheme: light;
+}
+
 :root {
   --bg: #0b1511; /* dark default */
-  --text: #f7fafc; /* brighter for dark mode legibility */
-  --foreground: #f7fafc;
-  --muted-foreground: #dbe5f1;
+  --text: #ffffff; 
+  --foreground: #ffffff;
+  --muted-foreground: #f1f5f9;
   --nav-bg: var(--bg);
   --nav-bg-blur: var(--bg);
   --toggle-bg: #101a17;
   --toggle-border: #103328;
-  --card-bg: #1f2937;
-  --card-border: #374151;
-  --panel: #111827;
-  --muted: #cbd5e1; /* brighter for readability in dark mode */
+  --card-bg: #12261e;
+  --card-border: #355246;
+  --panel: #152d24;
+  --muted: #c3d7ce; 
   --divider: #4b5563;
   /* Dark theme accents tuned for mint highlight */
   --primary: #7cd1be; 
@@ -45,29 +54,23 @@ html.light {
   --toggle-bg: #e6ecea;
   --toggle-border: #cfd9d6;
   --card-bg: #ffffff;
-  --card-border: #d1d5db;
-  --panel: #f3f4f6;
-  --muted: #6b7280;
+  --card-border: #cfdfd6;
+  --panel: #f1f6f3;
+  --muted: #4f605a;
   --divider: #d1d5db;
-  --primary: #7c8d84; /* keep original tone for light mode */
+  --primary: #17644d; /* keep original tone for light mode */
   --chip-bg: #f3f4f6;
   --chip-border: #d1d5db;
   --brand-primary: #072f1f;
   --brand-primary-hover: #0b3b2a;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-body {
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
 body {
   background-color: var(--bg);
   color: var(--text);
-  transition: background-color 0.3s ease, color 0.3s ease;
-  font-family: "Inter", system-ui, -apple-system, Segoe UI, sans-serif;
+  width: 100%;
+  overflow-x: clip;
+  font-family: var(--font-inter), system-ui, -apple-system, Segoe UI, sans-serif;
   @apply antialiased leading-relaxed;
 }
 
@@ -76,19 +79,7 @@ h2,
 h3,
 h4,
 .heading-display {
-  font-family: "Manrope", "Inter", system-ui, -apple-system, Segoe UI, sans-serif;
-}
-
-@layer base {
-  h1 {
-    @apply animate-page-title;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  h1 {
-    animation: none;
-  }
+  font-family: var(--font-manrope), var(--font-inter), system-ui, -apple-system, Segoe UI, sans-serif;
 }
 
 /* Container control */
@@ -137,6 +128,14 @@ input[type="date"].inp::-moz-focus-inner {
   border: 0;
 }
 
+input[type="date"].inp-quantum {
+  color-scheme: dark;
+}
+
+html.light input[type="date"].inp-quantum {
+  color-scheme: light;
+}
+
 /* Ensure select dropdown text is visible in both light and dark themes */
 select.inp {
   color: var(--text, #e5e7eb);
@@ -165,25 +164,21 @@ html.light select.inp option {
   background-color: #ffffff;
 }
 
+/* Also for .inp-quantum selects */
+html.dark select.inp-quantum option {
+  color: #e5e7eb;
+  background-color: #1f2937;
+}
+
+html.light select.inp-quantum option {
+  color: #000000;
+  background-color: #ffffff;
+}
+
 /* Header and footer tweaks */
 header,
 footer {
   @apply w-full;
-}
-
-@keyframes page-enter {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body {
-    animation: none;
-  }
 }
 
 /* Dark mode: brighten teal accent utility so highlighted words (e.g. "PixelLeads") stay vivid */
@@ -195,4 +190,72 @@ html.dark .text-teal-400\/90 {
 }
 html.dark .hover\:text-teal-400:hover {
   color: #99f6e4 !important;
+}
+
+:root {
+  --bubble-text-brightness: 0.65;
+}
+
+html.dark {
+  --bubble-text-brightness: 1.1;
+}
+
+
+/* Shared catalog, checkout and request controls */
+:root {
+  --pl-accent: #98e1bf;
+  --pl-button: #a8e7cf;
+  --pl-button-text: #0d2c22;
+  --pl-quiet: #b6ccc2;
+  --pl-line: #355246;
+  --pl-paper: #12261e;
+  --pl-tint: #1c392e;
+  --pl-error: #ffb6b6;
+}
+html.light {
+  --pl-accent: #17644d;
+  --pl-button: #113f30;
+  --pl-button-text: #fff;
+  --pl-quiet: #486158;
+  --pl-line: #cfdfd6;
+  --pl-paper: #fff;
+  --pl-tint: #e7f4ed;
+  --pl-error: #a41b31;
+}
+html { scroll-padding-block: 6rem 7rem; }
+:focus-visible { outline: 3px solid var(--pl-accent); outline-offset: 3px; }
+.pl-page {
+  width: 100%;
+  margin: auto;
+  padding: clamp(1.5rem, 3.1vw, 3rem) clamp(1.125rem, 4vw, 4.75rem) 3rem;
+  overflow-wrap: anywhere;
+}
+.pl-page h1 { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.1; font-weight: 800; letter-spacing: -.05em; }
+.pl-panel { border: 1px solid var(--pl-line); border-radius: 1.4rem; padding: clamp(1rem, 2.4vw, 2rem); background: var(--pl-paper); }
+.pl-link { color: var(--pl-accent); font-weight: 700; text-underline-offset: .2rem; text-decoration: underline; }
+.pl-label { display: block; font-weight: 650; font-size: .875rem; margin-bottom: .4rem; }
+.pl-input { width: 100%; min-width: 0; min-height: 2.9rem; padding: .65rem .85rem; color: var(--text); border-radius: .75rem; border: 1px solid var(--pl-line); background: var(--pl-paper); font-size: 1rem; }
+.pl-input:focus { border-color: var(--pl-accent); outline: 2px solid var(--pl-accent); outline-offset: 1px; }
+.pl-error { margin-top: .35rem; font-size: .875rem; font-weight: 600; color: var(--pl-error); }
+.pl-input[aria-invalid=true] { border-color: var(--pl-error); }
+.btn.btn-primary { background: var(--pl-button); color: var(--pl-button-text); }
+.btn.btn-primary:hover { filter: brightness(1.12); }
+.btn:disabled { opacity: .6; cursor: wait; }
+input::placeholder, textarea::placeholder { color: var(--pl-quiet); opacity: 1; }
+::selection { background: #a0e2c9; color: #08291e; }
+.site-content { min-height: calc(100svh - 12rem); }
+@media (max-width: 767px) {
+  html { scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .control-in { animation: control-in 155ms ease-out; }
+  @keyframes control-in { from { opacity: .55; transform: translateY(3px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .pl-route {animation: pl-arrive 150ms ease-out}
+  @keyframes pl-arrive {from{opacity:.86}}
 }

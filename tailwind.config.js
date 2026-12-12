@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  darkMode: "class",
   content: [
     "./src/app/**/*.{js,jsx,ts,tsx}",
     "./src/components/**/*.{js,jsx,ts,tsx}",
@@ -8,6 +9,12 @@ module.exports = {
   ],
   theme: {
     extend: {
+      screens: {
+        "3xl": "1800px",
+      },
+      maxWidth: {
+        "8xl": "88rem",
+      },
       colors: {
         accent: "#7c8d84",
         brand: "#072f1f",
@@ -16,15 +23,6 @@ module.exports = {
           300: "#7c8d84",
           400: "#7c8d84",
         },
-      },
-      keyframes: {
-        "page-title": {
-          "0%": { opacity: "0", transform: "translateY(14px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-      },
-      animation: {
-        "page-title": "page-title 0.6s ease 0.05s both",
       },
     },
   },
