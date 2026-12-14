@@ -69,7 +69,23 @@ export default function DatasetDetailClient({ dataset, autoPreview, selectedReco
           <Link className="pl-link mt-3 flex min-h-11 items-center justify-center text-sm" href={{ pathname: "/custom-orders", query: { leadType: dataset.title } }}>Request a different quantity</Link>
         </div>
       </div>
-      <DatasetPreviewTable slug={dataset.slug} sampleUrl={dataset.sampleUrl} autoLoad={autoPreview} />
+      <section id="preview-section" aria-labelledby="preview-title" className="mt-12 w-full min-w-0 py-0 md:mt-20">
+        <div className="mb-6 space-y-2 md:mb-12">
+          <h2 id="preview-title" className="text-3xl font-black text-[color:var(--text)]">Data DNA Preview</h2>
+          <p className="max-w-2xl font-medium text-[color:var(--muted)]">
+            {dataset.sampleUrl
+              ? `Inspect the fields and sample rows in ${dataset.title} before you order.`
+              : "No sample is available for this listing."}
+          </p>
+        </div>
+        {dataset.sampleUrl && (
+          <div className="relative isolate w-full min-w-0 overflow-clip rounded-[2.5rem] border border-[color:var(--card-border)] bg-[color:var(--bg)] p-1 shadow-2xl backdrop-blur-3xl dark:bg-[#101b17]/95">
+            <div className="w-full min-w-0 rounded-[2.2rem] bg-[color:var(--card-bg)] p-4 backdrop-blur-3xl dark:bg-[#111f1a]/95 md:p-8">
+              <DatasetPreviewTable slug={dataset.slug} sampleUrl={dataset.sampleUrl} autoLoad={autoPreview} />
+            </div>
+          </div>
+        )}
+      </section>
     </div>
   );
 }
